@@ -1,4 +1,4 @@
-# Installing Chrome
+``# Installing Chrome
 1. Install Chrome Package
 
 `wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb`
@@ -8,7 +8,7 @@
 `sudo apt install ./google-chrome-stable_current_amd64.deb`
 
 # Installing Cmake
-`
+```
 cd Downloads
 sudo apt install build-essential libssl-dev
 wget https://github.com/Kitware/CMake/releases/download/v3.20.2/cmake-3.20.2.tar.gz
@@ -19,5 +19,5 @@ make
 make install
 export PATH=$HOME/cmake-install/bin:$PATH
 export CMAKE_PREFIX_PATH=$HOME/cmake-install:$CMAKE_PREFIX_PATH
-`
+```
 

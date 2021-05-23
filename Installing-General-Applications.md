@@ -15,6 +15,7 @@ wget https://github.com/Kitware/CMake/releases/download/v3.20.2/cmake-3.20.2.tar
 tar -zxvf cmake-3.20.2.tar.gz
 cd cmake-3.20.2
 
+./bootstrap --prefix=$HOME/cmake-install
 make 
 make install
 export PATH=$HOME/cmake-install/bin:$PATH

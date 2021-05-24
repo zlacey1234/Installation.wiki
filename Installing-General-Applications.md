@@ -22,3 +22,13 @@ export PATH=$HOME/cmake-install/bin:$PATH
 export CMAKE_PREFIX_PATH=$HOME/cmake-install:$CMAKE_PREFIX_PATH
 ```
 
+# Installing PyBind 
+```
+git clone https://github.com/pybind/pybind11.git 
+cd pybind11 
+mkdir build 
+cd build 
+cmake .. 
+make install
+```
+

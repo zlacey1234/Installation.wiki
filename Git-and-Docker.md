@@ -50,6 +50,59 @@ $ git config --global credential.helper store
 
 # Docker Container
 
+## Docker Setup (Windows)
+**_Note: As of August 31, 2021, Docker Desktop on Windows is not free for commercial use. Check [https://www.docker.com/pricing/faq](https://www.docker.com/pricing/faq)_** (especially if you are part of a large company or plan to use Docker Desktop for commercial use)
+
+Before downloading and installing Docker for Windows, you should first enable some required features.
+* Start: **Programs and Features**
+* **Turn Windows Features on or off**
+* **[x] Hyper-V**
+* **[x] Virtual Machine Platform**
+* **[x] Windows Subsystem for Linux**
+* Click **OK**
+
+Follow these prompts to complete the prerequisite setup. 
+
+### Docker Desktop Installer
+Download the **Docker Desktop Installer** from here: [https://www.docker.com/get-started](https://www.docker.com/get-started)
+
+After the installer file has been downloaded, right-click and select **Run as Administrator**. You will see some confirmation messages as you go along. Click **Yes** or **OK** to proceed with the installation. 
+
+When installing, **DO NOT CHOOSE WSL 2**.
+* WSL 2 is said to provide better performance, but it suffers from very bad performance when sharing Windows filesystems (C:) with containers.  Since this type of file sharing is essential for our development workflows, you'll be happier using the legacy Hyper-V backend over WSL 2.
+* WSL 2 has been known to causes compatibility problems with VirtualBox ([https://github.com/MicrosoftDocs/WSL/issues/798](https://github.com/MicrosoftDocs/WSL/issues/798))
+
+### Configure Docker Desktop
+After running the installer for Docker Desktop, you'll have a Docker Desktop application that you can use to configure Docker.
+* Click the **_Settings (gear)_** icon in the top menu.
+
+#### **General**
+* **[ ] Use the WSL 2 based engine.** _Make sure this is **unchecked**._ If it is checked, uncheck it, then click *Apply and Restart*
+
+#### **Resources**
+* Click **Resources**
+   * **ADVANCED** 
+      * Here you may want to increase the amount of **Memory**, or the **Disk image size**.  If you are working with rather large images, you probably should increase the disk image size.
+   * **FILE SHARING**
+      * Share the **C:** drive
+
+#### **Docker Engine**
+In the Docker Engine configuration, we need to add our Git server to the list of insecure-registries.
+* In the Settings menu, select: **Docker Engine**
+* Set the value of "insecure-registries" as follows.
+
+```
+...
+"insecure-registries": ["<registry:port>"],
+...
+```
+
+* Click **Apply & Restart**
+
+### Container Registry Verification (Windows)
+...
+
+
 ## Docker Setup (Linux)
 To verify that you have docker installed, do the following:
 ```
@@ -61,7 +114,6 @@ To install Docker on Ubuntu, do the following:
 
    _Note: For other operating systems, see: [https://docs.docker.com/engine/install/](https://docs.docker.com/engine/install/)_
 
-   **_Note: As of August 31, 2021, Docker Desktop on Windows is not free for commercial use._**
 ```
 $ curl -fsSL https://get.docker.com -o get-docker.sh
 $ sudo sh get-docker.sh
